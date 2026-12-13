@@ -13,3 +13,4 @@ rust/
 .env.*
 !.env.example
 .local/
+.dsh/
