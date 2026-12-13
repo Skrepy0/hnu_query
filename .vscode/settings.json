@@ -1,0 +1,13 @@
+{
+  "terminal.integrated.profiles.windows": {
+    "PowerShell (project venv)": {
+      "source": "PowerShell",
+      "args": [
+        "-NoExit",
+        "-Command",
+        "& { $venv = Join-Path '${workspaceFolder}' '.venv'; if (Test-Path -LiteralPath (Join-Path $venv 'Scripts/Activate.ps1')) { & icacls.exe $venv /setintegritylevel '(OI)(CI)M' | Out-Null; if ($LASTEXITCODE -ne 0) { Write-Warning 'Could not restore the project venv integrity label.' } } }"
+      ]
+    }
+  },
+  "terminal.integrated.defaultProfile.windows": "PowerShell (project venv)"
+}
