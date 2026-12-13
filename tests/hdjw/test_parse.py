@@ -134,6 +134,24 @@ def test_grade_detail(fixture_text):
     assert len(parse.grade_detail(text)) == 3
 
 
+def test_grade_detail_handles_percentage_suffix_and_hidden_columns(fixture_text):
+    result = parse.grade_detail(fixture_text("pscj_list_percentage_suffix_and_hide.html"))
+    assert {r.name: (r.score, r.percentage) for r in result} == {
+        "平时成绩1": ("98", "30%"),
+        "期中成绩": ("90", "20%"),
+        "期末成绩": ("97.22", "50%"),
+    }
+
+
+def test_grade_detail_handles_missing_ratio_column(fixture_text):
+    result = parse.grade_detail(fixture_text("pscj_list_missing_ratio_column.html"))
+    assert {r.name: (r.score, r.percentage) for r in result} == {
+        "平时成绩1": ("100", "40%"),
+        "平时成绩2": ("75", "30%"),
+        "期末成绩": ("50.8", "30%"),
+    }
+
+
 def test_exam_schedule(fixture_text):
     exams = parse.exam_schedule(fixture_text("xsksap_list.json"))
     assert len(exams) == 6

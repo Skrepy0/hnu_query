@@ -187,7 +187,10 @@ def grade_detail(body: str) -> list[GradeDetailItem]:
     for column in re.findall(r"\{([^{}]*)\}", columns[1]):
         fields = dict(re.findall(r"""(?:["']?)(field|title)["']?\s*:\s*["']([^"']*)["']""", column))
         if "field" in fields:
-            names[fields["field"]] = fields["title"]
+            title = fields.get("title")
+            if title is None:
+                raise HdjwParseError("无法解析成绩组成")
+            names[fields["field"]] = title.split("[", 1)[0].strip()
     return [
         GradeDetailItem(name=names[key[:-2]], score=data[key[:-2]], percentage=value)
         for key, value in data.items()

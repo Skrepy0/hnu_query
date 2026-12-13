@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html><body>
+<script>
+let arr = [{"cjxm1":97.22,"cjxm3":98,"cjxm2":90,"cjxm4bl":"0%","cjxm3bl":"30%","cjxm2bl":"20%","cjxm1bl":"50%","cjxm4":0}];
+window.initQzTable({
+  data: arr,
+  cols: [[
+    {type: 'checkbox'},
+    {type: 'numbers', title: '序号'},
+    {field: 'cjxm4', title: '平时成绩2[0%]'},
+    {field: 'cjxm3', title: '平时成绩1[30%]'},
+    {field: 'cjxm2', title: '期中成绩[20%]'},
+    {field: 'cjxm1', title: '期末成绩[50%]'},
+    {field: 'zcj', title: '总成绩', hide: true}
+  ]]
+});
+</script>
+</body></html>
